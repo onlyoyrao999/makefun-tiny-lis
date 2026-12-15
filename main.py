@@ -1,6 +1,15 @@
-import bisect as b,glob
-f,=glob.glob('/input/*');a=map(int,open(f).read().split()[1:]);w=open(f.replace('in','out'),'w').write
+import os
+from bisect import bisect_left as b
+g=os.getenv
+os.chdir(g("MAKEFUN_INPUT_DIR","/input"))
+f=os.listdir()[0]
+a=map(int,open(f).read().split())
+next(a)
+s=""
 for n in a:
- d=[]
- while n:n-=1;x=next(a);i=b.bisect_left(d,x);d[i:i+1]=x,
- w(f'{len(d)}\n')
+ t=[]
+ for x in map(next,[a]*n):
+  i=b(t,x)
+  t[i:i+1]=x,
+ s+=f"{len(t)}\n"
+open(g("MAKEFUN_OUTPUT_DIR", "/output") + "/" + f[:-2] + "out", "w").write(s)
